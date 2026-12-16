@@ -1,39 +1,41 @@
 # Mall Customer Segmentation & Business Insights
 
 ## Project Overview
-This project uses Machine Learning to segment mall customers based on their age, annual income and spending score. K-Means clustering is used to identify customer groups and generate business insights. The results are visualized using Python and Power BI.
-
-## Objectives
-- Analyze customer demographic and spending data.
-- Identify customer groups using K-Means clustering.
-- Determine a suitable number of clusters.
-- Understand customer purchasing patterns.
-- Provide business recommendations for targeted marketing.
+This project uses **K-Means clustering** to segment mall customers based on their age, annual income, and spending score. The objective is to identify customer groups and generate business insights that can support targeted marketing strategies.
 
 ## Technologies Used
-- Python 3.12
+- Python
 - Pandas and NumPy
-- Matplotlib and Seaborn
 - Scikit-learn
+- Matplotlib
 - Power BI
-- Visual Studio Code
 
-## Machine Learning Methodology
-1. Dataset inspection and quality checks.
-2. Feature selection: Age, Annual Income and Spending Score.
-3. Feature standardization using StandardScaler.
-4. Optimal cluster analysis using the Elbow Method.
-5. Cluster quality evaluation using Silhouette Score.
-6. Customer segmentation using K-Means with six clusters.
-7. Cluster profiling and business interpretation.
+## Dataset
+- 200 customer records
+- Features: Age, Annual Income, Spending Score
+- Additional attributes: Customer ID and Gender
 
-## Model Evaluation
-- Selected number of clusters: 6
+## Methodology
+1. Loaded and inspected the customer dataset.
+2. Selected Age, Annual Income, and Spending Score as clustering features.
+3. Applied StandardScaler for feature scaling.
+4. Evaluated cluster counts using the Elbow Method and Silhouette Score.
+5. Trained a K-Means model with 6 clusters.
+6. Compared the generated clusters with the existing cluster labels using Adjusted Rand Index.
+7. Generated cluster summaries and visualizations.
+8. Built an interactive Power BI dashboard to present customer segments and business recommendations.
+
+## Model Results
+- Number of clusters used: 6
 - Silhouette Score: 0.4274
-- Adjusted Rand Index against the original cluster labels: 0.9893
+- Adjusted Rand Index (comparison with existing labels): 0.9893
+- Total customers analyzed: 200
+
+*Note: Cluster labels are identifiers, not rankings. The Adjusted Rand Index measures similarity between two sets of cluster assignments; it is not model accuracy.*
 
 ## Customer Segments
-| Cluster | Customer Profile |
+
+| Segment | Customer Profile |
 |---|---|
 | 0 | Young, low-income, high-spending customers |
 | 1 | Mature customers with average income and spending |
@@ -43,53 +45,68 @@ This project uses Machine Learning to segment mall customers based on their age,
 | 5 | Low-income, low-spending customers |
 
 ## Power BI Dashboard
-The dashboard contains:
-- Customer Overview
-- Cluster Insights
-- Extracted Customer Data
+The Power BI dashboard includes:
+- Customer overview and key performance indicators
+- Customer distribution by age and gender
+- Income versus spending analysis
+- Cluster-level customer insights
+- Business recommendations for each segment
 
-It presents customer demographics, spending patterns, cluster distributions, segment profiles and business recommendations.
+The Power BI file is available in the `PowerBI` folder.
 
 ## Project Structure
+
 ```text
 Mall_Customer_Segmentation/
+│
 ├── data/
 │   └── Mall_Customers.csv
+│
 ├── outputs/
-│   ├── Mall_Customers_Clustered.csv
 │   ├── Cluster_Summary.csv
-│   ├── elbow_method.png
-│   └── customer_segmentation.png
+│   ├── Mall_Customers_Clustered.csv
+│   ├── customer_segmentation.png
+│   └── elbow_method.png
+│
 ├── PowerBI/
-│   └── Mall_Customer_Dashboard.pbix
+│   └── Mall_Customer_Segmentation.pbix
+│
 ├── customer_segmentation.py
 ├── requirements.txt
-└── README.md
+├── README.md
+└── .gitignore
 ```
 
 ## How to Run
 
-1. Clone or download the project.
-2. Create a virtual environment:
+1. Clone this repository:
 
-   `py -3.12 -m venv .venv`
+```bash
+git clone https://github.com/varshitha3035/mall-customer-segmentation.git
+```
 
-3. Activate it in PowerShell:
+2. Navigate to the project folder:
 
-   `.\.venv\Scripts\Activate.ps1`
+```bash
+cd mall-customer-segmentation
+```
 
-4. Install dependencies:
+3. Install the required libraries:
 
-   `python -m pip install -r requirements.txt`
+```bash
+pip install -r requirements.txt
+```
 
-5. Run the Python script:
+4. Run the Python script:
 
-   `python customer_segmentation.py`
+```bash
+python customer_segmentation.py
+```
 
-Generated CSV files and visualizations are saved in the outputs folder.
+Generated CSV files and visualizations are saved in the `outputs` folder.
 
 ## Business Applications
-The identified customer groups can help retail businesses:
+The customer segments can help businesses:
 - Design targeted marketing campaigns.
 - Improve customer retention.
 - Offer personalized promotions.
@@ -97,4 +114,4 @@ The identified customer groups can help retail businesses:
 - Develop suitable pricing and product strategies.
 
 ## Conclusion
-The project demonstrates how K-Means clustering can be used to understand customer behavior and support data-driven marketing decisions. Python performs the segmentation, while Power BI communicates the results through an interactive dashboard.
+This project demonstrates how K-Means clustering, Python, and Power BI can be combined to analyze customer behavior, identify meaningful customer segments, and support data-driven business decisions.
