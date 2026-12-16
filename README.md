@@ -115,3 +115,11 @@ The customer segments can help businesses:
 
 ## Conclusion
 This project demonstrates how K-Means clustering, Python, and Power BI can be combined to analyze customer behavior, identify meaningful customer segments, and support data-driven business decisions.
+
+## Dashboard Preview
+
+### Customer Overview
+![Customer Overview](screenshots/customer overview.png)
+
+### Cluster Insights
+![Cluster Insights](screenshots/cluster insights.png)
